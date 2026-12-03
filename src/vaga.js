@@ -41,9 +41,9 @@ class Vaga {
     return { possui, falta, percentual, faixa, elegivel: true };
   }
 
-  compararRequisitos(habilidades) {
+  compararRequisitos(habilidades, idioma) {
     const { possui, falta, percentual, faixa } =
-      this.calcularPercentualAderencia(habilidades);
+      this.calcularPercentualAderencia(habilidades, idioma);
 
     console.log(`Aderência: ${percentual.toFixed(1)}% | Compatibilidade: ${faixa}`);
 
