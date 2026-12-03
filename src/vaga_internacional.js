@@ -1,5 +1,13 @@
 const Vaga = require("./vaga");
 
+const NIVEIS_IDIOMA = {
+  "Inglês Básico": 1,
+  "Inglês Técnico": 2,
+  "Inglês Intermediário": 3,
+  "Inglês Avançado": 4,
+  "Inglês Fluente": 5
+};
+
 class VagaInternacional extends Vaga {
   constructor(id, titulo, empresa, nivel, requisitos, salarioBase, pais, moeda, idiomaExigido) {
     super(id, titulo, empresa, nivel, requisitos, salarioBase);
@@ -12,13 +20,31 @@ class VagaInternacional extends Vaga {
     console.log(`Vaga Internacional #${this.id}: ${this.titulo} na ${this.empresa} (${this.nivel}) - Local: ${this.pais} | Idioma: ${this.idiomaExigido} | Salário Base: ${this.salarioBase.toFixed(2)} ${this.moeda} | Requisitos: ${this.requisitos.join(", ")}`);
   }
 
-  compararRequisitos(habilidades) {
-    super.compararRequisitos(habilidades);
+    calcularPercentualAderencia(habilidades, idioma) {
+    const resultado = super.calcularPercentualAderencia(habilidades);
 
-    const atendeIdioma = habilidades.includes(this.idiomaExigido);
-    console.log(atendeIdioma
-        ? `Idioma: O candidato possui proficiência em ${this.idiomaExigido}.`
-        : `Idioma: O candidato precisa de proficiência em ${this.idiomaExigido}.`
+    const pesoCandidato = NIVEIS_IDIOMA[idioma];
+    const pesoExigido = NIVEIS_IDIOMA[this.idiomaExigido];
+
+    const atendeIdioma =
+      pesoCandidato !== undefined &&
+      pesoExigido !== undefined &&
+      pesoCandidato >= pesoExigido;
+
+    resultado.atendeIdioma = atendeIdioma;
+    resultado.elegivel = atendeIdioma;
+
+    return resultado;
+  }
+
+  compararRequisitos(habilidades, idioma) {
+    super.compararRequisitos(habilidades, idioma);
+
+    const { atendeIdioma } = this.calcularPercentualAderencia(habilidades, idioma);
+    console.log(
+      atendeIdioma
+        ? `Idioma: seu nível (${idioma}) atende ao exigido (${this.idiomaExigido}).`
+        : `Idioma: vaga desqualificada. Exigido: ${this.idiomaExigido} | Seu nível: ${idioma}.`
     );
   }
 }
