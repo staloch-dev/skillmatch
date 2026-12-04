@@ -63,6 +63,32 @@ class Vaga {
         : "Você atende a todos os requisitos desta vaga!"
     );
   }
+
+  static encontrarMelhorVaga(listaVagas, candidato) {
+    const avaliadas = listaVagas
+      .map((vaga) => ({
+        vaga,
+        resultado: vaga.calcularPercentualAderencia(candidato.habilidades, candidato.idioma)
+      }))
+      .filter(({ resultado }) => resultado.elegivel);
+
+    if (avaliadas.length === 0) {
+      return null;
+    }
+
+    return avaliadas.reduce((melhor, atual) => {
+      if (atual.resultado.percentual > melhor.resultado.percentual) {
+        return atual;
+      }
+
+      const empate = atual.resultado.percentual === melhor.resultado.percentual;
+      if (empate && atual.vaga.salarioEmReais() > melhor.vaga.salarioEmReais()) {
+        return atual;
+      }
+
+      return melhor;
+    });
+  }
 }
 
 module.exports = Vaga;
