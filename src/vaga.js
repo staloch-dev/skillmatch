@@ -98,6 +98,34 @@ class Vaga {
       return melhor;
     });
   }
+
+  gerarRecomendacao(habilidades, idioma) {
+    const { falta, percentual } = this.calcularPercentualAderencia(habilidades, idioma);
+
+    return {
+      vaga: this,
+      percentual,
+      idiomaNecessario: null,
+      habilidades: falta
+    };
+  }
+
+  static recomendarEstudos(listaVagas, candidato) {
+    const pesoCandidato = NIVEIS_CARREIRA[candidato.nivel];
+
+    return listaVagas
+      .filter((vaga) => {
+        const pesoVaga = NIVEIS_CARREIRA[vaga.nivel];
+        return pesoVaga === pesoCandidato || pesoVaga === pesoCandidato + 1;
+      })
+      .filter((vaga) => {
+        const { percentual } = vaga.calcularPercentualAderencia(candidato.habilidades, candidato.idioma);
+        return percentual >= ADERENCIA_MINIMA_MEDIA;
+      })
+      .map((vaga) => vaga.gerarRecomendacao(candidato.habilidades, candidato.idioma))
+      .filter((r) => r.habilidades.length > 0 || r.idiomaNecessario !== null)
+      .sort((a, b) => b.percentual - a.percentual);
+  }
 }
 
 module.exports = Vaga;
