@@ -20,7 +20,7 @@ class VagaInternacional extends Vaga {
     console.log(`Vaga Internacional #${this.id}: ${this.titulo} na ${this.empresa} (${this.nivel}) - Local: ${this.pais} | Idioma: ${this.idiomaExigido} | Salário Base: ${this.salarioBase.toFixed(2)} ${this.moeda} | Requisitos: ${this.requisitos.join(", ")}`);
   }
 
-    calcularPercentualAderencia(habilidades, idioma) {
+  calcularPercentualAderencia(habilidades, idioma) {
     const resultado = super.calcularPercentualAderencia(habilidades);
 
     const pesoCandidato = NIVEIS_IDIOMA[idioma];
