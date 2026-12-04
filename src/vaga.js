@@ -1,5 +1,11 @@
 const ADERENCIA_MINIMA_ALTA = 80;
 const ADERENCIA_MINIMA_MEDIA = 50;
+const NIVEIS_CARREIRA = {
+  "Júnior": 1,
+  "Pleno": 2,
+  "Sênior": 3,
+  "Especialista": 4
+};
 
 class Vaga {
   constructor(id, titulo, empresa, nivel, requisitos, salarioBase) {
