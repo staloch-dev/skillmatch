@@ -64,6 +64,17 @@ class VagaInternacional extends Vaga {
         : `Idioma: vaga desqualificada. Exigido: ${this.idiomaExigido} | Seu nível: ${idioma}.`
     );
   }
+
+    gerarRecomendacao(habilidades, idioma) {
+    const recomendacao = super.gerarRecomendacao(habilidades, idioma);
+    const { atendeIdioma } = this.calcularPercentualAderencia(habilidades, idioma);
+
+    if (!atendeIdioma) {
+      recomendacao.idiomaNecessario = this.idiomaExigido;
+    }
+
+    return recomendacao;
+  }
 }
 
 module.exports = VagaInternacional;
