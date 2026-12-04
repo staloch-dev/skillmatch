@@ -1,3 +1,6 @@
+const ADERENCIA_MINIMA_ALTA = 80;
+const ADERENCIA_MINIMA_MEDIA = 50;
+
 class Vaga {
   constructor(id, titulo, empresa, nivel, requisitos, salarioBase) {
     this.id = id;
@@ -34,9 +37,9 @@ class Vaga {
       : 100;
 
     let faixa;
-    if (percentual >= 80) {
+    if (percentual >= ADERENCIA_MINIMA_ALTA) {
       faixa = "Alta";
-    } else if (percentual >= 50) {
+    } else if (percentual >= ADERENCIA_MINIMA_MEDIA) {
       faixa = "Média";
     } else {
       faixa = "Baixa";
