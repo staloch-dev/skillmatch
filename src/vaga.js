@@ -14,6 +14,10 @@ class Vaga {
     );
   }
 
+  salarioEmReais() {
+    return this.salarioBase;
+  }
+
   calcularPercentualAderencia(habilidades) {
     const habilidadesLower = habilidades.map((h) => h.toLowerCase());
 

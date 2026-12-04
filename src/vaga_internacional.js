@@ -8,6 +8,13 @@ const NIVEIS_IDIOMA = {
   "Inglês Fluente": 5
 };
 
+const COTACOES = {
+  USD: 5.50,
+  EUR: 6.00,
+  CHF: 6.50,
+  PLN: 1.50
+};
+
 class VagaInternacional extends Vaga {
   constructor(id, titulo, empresa, nivel, requisitos, salarioBase, pais, moeda, idiomaExigido) {
     super(id, titulo, empresa, nivel, requisitos, salarioBase);
@@ -20,7 +27,17 @@ class VagaInternacional extends Vaga {
     console.log(`Vaga Internacional #${this.id}: ${this.titulo} na ${this.empresa} (${this.nivel}) - Local: ${this.pais} | Idioma: ${this.idiomaExigido} | Salário Base: ${this.salarioBase.toFixed(2)} ${this.moeda} | Requisitos: ${this.requisitos.join(", ")}`);
   }
 
-    calcularPercentualAderencia(habilidades, idioma) {
+    salarioEmReais() {
+    const cotacao = COTACOES[this.moeda];
+
+    if (cotacao === undefined) {
+      throw new Error(`Cotação não encontrada para a moeda ${this.moeda}`);
+    }
+
+    return this.salarioBase * cotacao;
+  }
+  
+  calcularPercentualAderencia(habilidades, idioma) {
     const resultado = super.calcularPercentualAderencia(habilidades);
 
     const pesoCandidato = NIVEIS_IDIOMA[idioma];
