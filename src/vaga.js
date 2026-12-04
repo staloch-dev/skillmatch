@@ -34,8 +34,8 @@ class Vaga {
       habilidadesLower.includes(requisito.toLowerCase())
     );
 
-    const falta = this.requisitos.filter(
-      (requisito) => !habilidadesLower.includes(requisito.toLowerCase())
+    const falta = this.requisitos.filter((requisito) =>
+      !habilidadesLower.includes(requisito.toLowerCase())
     );
 
     const percentual = this.requisitos.length > 0
