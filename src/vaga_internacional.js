@@ -36,7 +36,7 @@ class VagaInternacional extends Vaga {
 
     return this.salarioBase * cotacao;
   }
-  
+
   calcularPercentualAderencia(habilidades, idioma) {
     const resultado = super.calcularPercentualAderencia(habilidades);
 
@@ -63,6 +63,17 @@ class VagaInternacional extends Vaga {
         ? `Idioma: seu nível (${idioma}) atende ao exigido (${this.idiomaExigido}).`
         : `Idioma: vaga desqualificada. Exigido: ${this.idiomaExigido} | Seu nível: ${idioma}.`
     );
+  }
+
+  gerarRecomendacao(habilidades, idioma) {
+    const recomendacao = super.gerarRecomendacao(habilidades, idioma);
+    const { atendeIdioma } = this.calcularPercentualAderencia(habilidades, idioma);
+
+    if (!atendeIdioma) {
+      recomendacao.idiomaNecessario = this.idiomaExigido;
+    }
+
+    return recomendacao;
   }
 }
 

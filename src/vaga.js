@@ -1,3 +1,12 @@
+const ADERENCIA_MINIMA_ALTA = 80;
+const ADERENCIA_MINIMA_MEDIA = 50;
+const NIVEIS_CARREIRA = {
+  "Júnior": 1,
+  "Pleno": 2,
+  "Sênior": 3,
+  "Especialista": 4
+};
+
 class Vaga {
   constructor(id, titulo, empresa, nivel, requisitos, salarioBase) {
     this.id = id;
@@ -25,8 +34,8 @@ class Vaga {
       habilidadesLower.includes(requisito.toLowerCase())
     );
 
-    const falta = this.requisitos.filter(
-      (requisito) => !habilidadesLower.includes(requisito.toLowerCase())
+    const falta = this.requisitos.filter((requisito) =>
+      !habilidadesLower.includes(requisito.toLowerCase())
     );
 
     const percentual = this.requisitos.length > 0
@@ -34,9 +43,9 @@ class Vaga {
       : 100;
 
     let faixa;
-    if (percentual >= 80) {
+    if (percentual >= ADERENCIA_MINIMA_ALTA) {
       faixa = "Alta";
-    } else if (percentual >= 50) {
+    } else if (percentual >= ADERENCIA_MINIMA_MEDIA) {
       faixa = "Média";
     } else {
       faixa = "Baixa";
@@ -88,6 +97,60 @@ class Vaga {
 
       return melhor;
     });
+  }
+
+  gerarRecomendacao(habilidades, idioma) {
+    const { falta, percentual } = this.calcularPercentualAderencia(habilidades, idioma);
+
+    return {
+      vaga: this,
+      percentual,
+      idiomaNecessario: null,
+      habilidades: falta
+    };
+  }
+
+  static recomendarEstudos(listaVagas, candidato) {
+    const pesoCandidato = NIVEIS_CARREIRA[candidato.nivel];
+
+    const recomendacoes = listaVagas
+      .filter((vaga) => {
+        const pesoVaga = NIVEIS_CARREIRA[vaga.nivel];
+        return pesoVaga === pesoCandidato || pesoVaga === pesoCandidato + 1;
+      })
+      .filter((vaga) => {
+        const { percentual } = vaga.calcularPercentualAderencia(candidato.habilidades, candidato.idioma);
+        return percentual >= ADERENCIA_MINIMA_MEDIA;
+      })
+      .map((vaga) => vaga.gerarRecomendacao(candidato.habilidades, candidato.idioma))
+      .filter((r) => r.habilidades.length > 0 || r.idiomaNecessario !== null);
+
+    const vagasComIdioma = recomendacoes.filter((r) => r.idiomaNecessario !== null).length;
+
+    const habilidades = [];
+    for (const r of recomendacoes) {
+      for (const nome of r.habilidades) {
+        const item = habilidades.find((h) => h.habilidade === nome);
+
+        if (item) {
+          item.vagas += 1;
+          if (r.percentual > item.melhorAderencia) {
+            item.melhorAderencia = r.percentual;
+          }
+        } else {
+          habilidades.push({ habilidade: nome, vagas: 1, melhorAderencia: r.percentual });
+        }
+      }
+    }
+
+    habilidades.sort((a, b) => {
+      if (b.vagas !== a.vagas) {
+        return b.vagas - a.vagas;
+      }
+      return b.melhorAderencia - a.melhorAderencia;
+    });
+
+    return { vagasComIdioma, habilidades };
   }
 }
 
