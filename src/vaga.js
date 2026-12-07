@@ -113,7 +113,7 @@ class Vaga {
   static recomendarEstudos(listaVagas, candidato) {
     const pesoCandidato = NIVEIS_CARREIRA[candidato.nivel];
 
-    return listaVagas
+    const recomendacoes = listaVagas
       .filter((vaga) => {
         const pesoVaga = NIVEIS_CARREIRA[vaga.nivel];
         return pesoVaga === pesoCandidato || pesoVaga === pesoCandidato + 1;
@@ -123,8 +123,34 @@ class Vaga {
         return percentual >= ADERENCIA_MINIMA_MEDIA;
       })
       .map((vaga) => vaga.gerarRecomendacao(candidato.habilidades, candidato.idioma))
-      .filter((r) => r.habilidades.length > 0 || r.idiomaNecessario !== null)
-      .sort((a, b) => b.percentual - a.percentual);
+      .filter((r) => r.habilidades.length > 0 || r.idiomaNecessario !== null);
+
+    const vagasComIdioma = recomendacoes.filter((r) => r.idiomaNecessario !== null).length;
+
+    const habilidades = [];
+    for (const r of recomendacoes) {
+      for (const nome of r.habilidades) {
+        const item = habilidades.find((h) => h.habilidade === nome);
+
+        if (item) {
+          item.vagas += 1;
+          if (r.percentual > item.melhorAderencia) {
+            item.melhorAderencia = r.percentual;
+          }
+        } else {
+          habilidades.push({ habilidade: nome, vagas: 1, melhorAderencia: r.percentual });
+        }
+      }
+    }
+
+    habilidades.sort((a, b) => {
+      if (b.vagas !== a.vagas) {
+        return b.vagas - a.vagas;
+      }
+      return b.melhorAderencia - a.melhorAderencia;
+    });
+
+    return { vagasComIdioma, habilidades };
   }
 }
 
