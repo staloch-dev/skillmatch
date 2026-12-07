@@ -36,7 +36,7 @@ class VagaInternacional extends Vaga {
 
     return this.salarioBase * cotacao;
   }
-  
+
   calcularPercentualAderencia(habilidades, idioma) {
     const resultado = super.calcularPercentualAderencia(habilidades);
 
@@ -65,7 +65,7 @@ class VagaInternacional extends Vaga {
     );
   }
 
-    gerarRecomendacao(habilidades, idioma) {
+  gerarRecomendacao(habilidades, idioma) {
     const recomendacao = super.gerarRecomendacao(habilidades, idioma);
     const { atendeIdioma } = this.calcularPercentualAderencia(habilidades, idioma);
 
