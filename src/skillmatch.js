@@ -66,16 +66,20 @@ function criarVagas() {
   return [...nacionais, ...internacionais];
 }
 
-const todasAsVagas = criarVagas();
-const melhor = Vaga.encontrarMelhorVaga(todasAsVagas, candidato);
+function exibirMelhorVaga(vagas) {
+  const melhor = Vaga.encontrarMelhorVaga(vagas, candidato);
 
-if (melhor) {
-  console.log("Melhor vaga:");
-  melhor.vaga.exibirDetalhes();
-  console.log(`Aderência: ${melhor.resultado.percentual.toFixed(1)}% | Salário: R$ ${melhor.vaga.salarioEmReais().toFixed(2)}`);
-} else {
-  console.log("Nenhuma vaga elegível para o seu perfil.");
+  if (melhor) {
+    console.log("Melhor vaga:");
+    melhor.vaga.exibirDetalhes();
+    console.log(`Aderência: ${melhor.resultado.percentual.toFixed(1)}% | Salário: R$ ${melhor.vaga.salarioEmReais().toFixed(2)}`);
+  } else {
+    console.log("Nenhuma vaga elegível para o seu perfil.");
+  }
 }
+
+const todasAsVagas = criarVagas();
+exibirMelhorVaga(todasAsVagas);
 
 const { vagasComIdioma, habilidades } = Vaga.recomendarEstudos(todasAsVagas, candidato);
 
