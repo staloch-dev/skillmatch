@@ -4,6 +4,17 @@ const vagasInternacionaisDados = require("./bd_vagas_internacionais");
 const Vaga = require("./vaga");
 const VagaInternacional = require("./vaga_internacional");
 
+function criarContadorDeBuscas() {
+  let total = 0;
+
+  return function () {
+    total += 1;
+    return total;
+  };
+}
+
+const proximaBusca = criarContadorDeBuscas();
+
 function criarVagas() {
   const nacionais = vagasDados.map(
     (v) => new Vaga(v.id, v.titulo, v.empresa, v.nivel, v.requisitos, v.salarioBase)
