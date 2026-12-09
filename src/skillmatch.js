@@ -15,6 +15,37 @@ function criarContadorDeBuscas() {
 
 const proximaBusca = criarContadorDeBuscas();
 
+const SIMULAR_FALHA = false;
+const ATRASO_MS = 1000;
+
+const BANCOS = {
+  nacionais: vagasDados,
+  internacionais: vagasInternacionaisDados
+};
+
+function buscarVagas(tipo, falhar) {
+  const numero = proximaBusca();
+  console.log(`Busca nº ${numero}: solicitando vagas ${tipo}...`);
+
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (falhar) {
+        reject(new Error(`Falha de conexão ao buscar vagas ${tipo}.`));
+        return;
+      }
+
+      const dados = BANCOS[tipo];
+
+      if (dados === undefined) {
+        reject(new Error(`Tipo de vaga desconhecida: ${tipo}.`));
+        return;
+      }
+
+      resolve(dados);
+    }, ATRASO_MS);
+  });
+}
+
 function criarVagas() {
   const nacionais = vagasDados.map(
     (v) => new Vaga(v.id, v.titulo, v.empresa, v.nivel, v.requisitos, v.salarioBase)
