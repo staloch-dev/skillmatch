@@ -23,7 +23,11 @@ const BANCOS = {
   internacionais: vagasInternacionaisDados
 };
 
-function buscarVagas(tipo, falhar) {
+function informarCarregamento(tipo, quantidade) {
+  console.log(`Servidor: ${quantidade} vagas ${tipo} carregadas.`);
+}
+
+function buscarVagas(tipo, aoConcluir, falhar) {
   const numero = proximaBusca();
   console.log(`Busca nº ${numero}: solicitando vagas ${tipo}...`);
 
@@ -41,6 +45,7 @@ function buscarVagas(tipo, falhar) {
         return;
       }
 
+      aoConcluir(tipo, dados.length);
       resolve(dados);
     }, ATRASO_MS);
   });
