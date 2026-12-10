@@ -113,6 +113,14 @@ function exibirComparacoes(vagas) {
   }
 }
 
+function executarSecao(nome, secao) {
+  try {
+    secao();
+  } catch (erro) {
+    console.log(`Não foi possível gerar a seção "${nome}": ${erro.message}`);
+  }
+}
+
 async function carregarVagas(tipo) {
   try {
     return await buscarVagas(tipo, informarCarregamento, SIMULAR_FALHA);
@@ -136,9 +144,9 @@ async function main() {
 
     console.log(`Total: ${todasAsVagas.length} vagas instanciadas.\n`);
 
-    exibirComparacoes(todasAsVagas);
-    exibirMelhorVaga(todasAsVagas);
-    exibirRecomendacaoEstudos(todasAsVagas);
+    executarSecao("Compatibilidade", () => exibirComparacoes(todasAsVagas));
+    executarSecao("Melhor vaga", () => exibirMelhorVaga(todasAsVagas));
+    executarSecao("Recomendação", () => exibirRecomendacaoEstudos(todasAsVagas));
   } catch (erro) {
     console.log(`Erro inesperado: ${erro.message}`);
   }
