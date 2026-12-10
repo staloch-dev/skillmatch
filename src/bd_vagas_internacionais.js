@@ -5,10 +5,11 @@ const vagasInternacionais = [
     empresa: "Global Tech US",
     nivel: "Júnior",
     requisitos: ["HTML", "CSS", "JavaScript", "Git", "React"],
+    idiomaExigido: "Inglês Técnico",
+    experienciaMinimaAnos: 0,
     salarioBase: 4500.00,
     pais: "Estados Unidos",
-    moeda: "USD",
-    idiomaExigido: "Inglês Técnico"
+    moeda: "USD"
   },
   {
     id: 2,
@@ -16,10 +17,11 @@ const vagasInternacionais = [
     empresa: "Silicon Valley Startup",
     nivel: "Júnior",
     requisitos: ["Java", "Spring Boot", "JavaScript", "SQL", "Git"],
+    idiomaExigido: "Inglês Avançado",
+    experienciaMinimaAnos: 1,
     salarioBase: 5000.00,
     pais: "Estados Unidos",
-    moeda: "USD",
-    idiomaExigido: "Inglês Avançado"
+    moeda: "USD"
   },
   {
     id: 3,
@@ -27,10 +29,11 @@ const vagasInternacionais = [
     empresa: "EuroSoft Berlim",
     nivel: "Júnior",
     requisitos: ["JavaScript", "HTML", "CSS", "TypeScript"],
+    idiomaExigido: "Inglês Intermediário",
+    experienciaMinimaAnos: 0,
     salarioBase: 3800.00,
     pais: "Alemanha",
-    moeda: "EUR",
-    idiomaExigido: "Inglês Intermediário"
+    moeda: "EUR"
   },
   {
     id: 4,
@@ -38,10 +41,11 @@ const vagasInternacionais = [
     empresa: "Swiss Code Labs",
     nivel: "Júnior",
     requisitos: ["Java", "POO", "MySQL", "APIs REST"],
+    idiomaExigido: "Inglês Fluente",
+    experienciaMinimaAnos: 1,
     salarioBase: 6500.00,
     pais: "Suíça",
-    moeda: "CHF",
-    idiomaExigido: "Inglês Fluente"
+    moeda: "CHF"
   },
   {
     id: 5,
@@ -49,10 +53,11 @@ const vagasInternacionais = [
     empresa: "Poland Tech Hub",
     nivel: "Júnior",
     requisitos: ["JavaScript", "React", "HTML", "CSS"],
+    idiomaExigido: "Inglês Avançado",
+    experienciaMinimaAnos: 0,
     salarioBase: 12000.00,
     pais: "Polônia",
-    moeda: "PLN",
-    idiomaExigido: "Inglês Avançado"
+    moeda: "PLN"
   },
   {
     id: 6,
@@ -60,10 +65,11 @@ const vagasInternacionais = [
     empresa: "Amsterdam Code Labs",
     nivel: "Júnior",
     requisitos: ["Java", "Spring Boot", "SQL", "Git"],
+    idiomaExigido: "Inglês Fluente",
+    experienciaMinimaAnos: 1,
     salarioBase: 4100.00,
     pais: "Holanda",
-    moeda: "EUR",
-    idiomaExigido: "Inglês Fluente"
+    moeda: "EUR"
   },
   {
     id: 7,
@@ -71,10 +77,11 @@ const vagasInternacionais = [
     empresa: "DevOps Global Networks",
     nivel: "Júnior",
     requisitos: ["Java", "Spring Boot", "APIs Rest", "SQL", "Git"],
+    idiomaExigido: "Inglês Técnico",
+    experienciaMinimaAnos: 0,
     salarioBase: 4200.00,
     pais: "Estados Unidos",
-    moeda: "USD",
-    idiomaExigido: "Inglês Técnico"
+    moeda: "USD"
   }
 ];
 
