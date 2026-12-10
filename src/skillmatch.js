@@ -103,6 +103,16 @@ function exibirRecomendacaoEstudos(vagas) {
   }
 }
 
+function exibirComparacoes(vagas) {
+  console.log("~~~ Compatibilidade com cada vaga ~~~");
+
+  for (const vaga of vagas) {
+    console.log("\n" + "-".repeat(60));
+    vaga.exibirDetalhes();
+    vaga.compararRequisitos(candidato.habilidades, candidato.idioma);
+  }
+}
+
 async function carregarVagas(tipo) {
   try {
     return await buscarVagas(tipo, informarCarregamento, SIMULAR_FALHA);
@@ -126,6 +136,7 @@ async function main() {
 
     console.log(`Total: ${todasAsVagas.length} vagas instanciadas.\n`);
 
+    exibirComparacoes(todasAsVagas);
     exibirMelhorVaga(todasAsVagas);
     exibirRecomendacaoEstudos(todasAsVagas);
   } catch (erro) {
