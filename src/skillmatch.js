@@ -103,6 +103,15 @@ function exibirRecomendacaoEstudos(vagas) {
   }
 }
 
+async function carregarVagas(tipo) {
+  try {
+    return await buscarVagas(tipo, informarCarregamento, SIMULAR_FALHA);
+  } catch (erro) {
+    console.log(`Falha ao carregar vagas ${tipo}: ${erro.message}`);
+    return [];
+  }
+}
+
 const todasAsVagas = criarVagas();
 exibirMelhorVaga(todasAsVagas);
 exibirRecomendacaoEstudos(todasAsVagas);
