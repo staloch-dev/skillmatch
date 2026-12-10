@@ -16,11 +16,11 @@ const COTACOES = {
 };
 
 class VagaInternacional extends Vaga {
-  constructor(id, titulo, empresa, nivel, requisitos, salarioBase, pais, moeda, idiomaExigido) {
-    super(id, titulo, empresa, nivel, requisitos, salarioBase);
+  constructor(id, titulo, empresa, nivel, requisitos, idiomaExigido, experienciaMinimaAnos, salarioBase, pais, moeda) {
+    super(id, titulo, empresa, nivel, requisitos, experienciaMinimaAnos, salarioBase);
+    this.idiomaExigido = idiomaExigido;
     this.pais = pais;
     this.moeda = moeda;
-    this.idiomaExigido = idiomaExigido;
   }
 
   exibirDetalhes() {

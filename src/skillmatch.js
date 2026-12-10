@@ -62,13 +62,13 @@ async function carregarVagas(tipo) {
 
 function criarVagas(dadosNacionais, dadosInternacionais) {
   const nacionais = dadosNacionais.map(
-    (v) => new Vaga(v.id, v.titulo, v.empresa, v.nivel, v.requisitos, v.salarioBase)
+    (v) => new Vaga(v.id, v.titulo, v.empresa, v.nivel, v.requisitos, v.experienciaMinimaAnos, v.salarioBase)
   );
 
   const internacionais = dadosInternacionais.map(
     (v) => new VagaInternacional(
-      v.id, v.titulo, v.empresa, v.nivel, v.requisitos, v.salarioBase,
-      v.pais, v.moeda, v.idiomaExigido
+      v.id, v.titulo, v.empresa, v.nivel, v.requisitos, v.idiomaExigido,
+      v.experienciaMinimaAnos, v.salarioBase, v.pais, v.moeda
     )
   );
 

@@ -8,12 +8,13 @@ const NIVEIS_CARREIRA = {
 };
 
 class Vaga {
-  constructor(id, titulo, empresa, nivel, requisitos, salarioBase) {
+  constructor(id, titulo, empresa, nivel, requisitos, experienciaMinimaAnos, salarioBase) {
     this.id = id;
     this.titulo = titulo;
     this.empresa = empresa;
     this.nivel = nivel;
     this.requisitos = requisitos;
+    this.experienciaMinimaAnos = experienciaMinimaAnos || 0;
     this.salarioBase = salarioBase;
   }
 
