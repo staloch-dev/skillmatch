@@ -51,12 +51,12 @@ function buscarVagas(tipo, aoConcluir, falhar) {
   });
 }
 
-function criarVagas() {
-  const nacionais = vagasDados.map(
+function criarVagas(dadosNacionais, dadosInternacionais) {
+  const nacionais = dadosNacionais.map(
     (v) => new Vaga(v.id, v.titulo, v.empresa, v.nivel, v.requisitos, v.salarioBase)
   );
 
-  const internacionais = vagasInternacionaisDados.map(
+  const internacionais = dadosInternacionais.map(
     (v) => new VagaInternacional(
       v.id, v.titulo, v.empresa, v.nivel, v.requisitos, v.salarioBase,
       v.pais, v.moeda, v.idiomaExigido
@@ -112,6 +112,25 @@ async function carregarVagas(tipo) {
   }
 }
 
-const todasAsVagas = criarVagas();
-exibirMelhorVaga(todasAsVagas);
-exibirRecomendacaoEstudos(todasAsVagas);
+async function main() {
+  try {
+    const nacionais = await carregarVagas("nacionais");
+    const internacionais = await carregarVagas("internacionais");
+
+    const todasAsVagas = criarVagas(nacionais, internacionais);
+
+    if (todasAsVagas.length === 0) {
+      console.log("Nenhuma vaga disponível para análise.");
+      return;
+    }
+
+    console.log(`Total: ${todasAsVagas.length} vagas instanciadas.\n`);
+
+    exibirMelhorVaga(todasAsVagas);
+    exibirRecomendacaoEstudos(todasAsVagas);
+  } catch (erro) {
+    console.log(`Erro inesperado: ${erro.message}`);
+  }
+}
+
+main();
