@@ -78,28 +78,31 @@ function exibirMelhorVaga(vagas) {
   }
 }
 
+function exibirRecomendacaoEstudos(vagas) {
+  const { vagasComIdioma, habilidades } = Vaga.recomendarEstudos(vagas, candidato);
+
+  console.log("\nRecomendação de Estudos:");
+
+  if (vagasComIdioma > 0 || habilidades.length > 0) {
+    if (vagasComIdioma > 0) {
+      console.log(
+        `Idioma: ${vagasComIdioma} ${vagasComIdioma === 1 ? "vaga exige" : "vagas exigem"} inglês acima do seu nível (${candidato.idioma}).`
+      );
+    }
+
+    if (habilidades.length > 0) {
+      console.log("\nHabilidades prioritárias (as que mais faltam primeiro):");
+
+      for (let i = 0; i < habilidades.length; i++) {
+        const h = habilidades[i];
+        console.log(`${i + 1}. ${h.habilidade} (falta em ${h.vagas} ${h.vagas === 1 ? "vaga" : "vagas"})`);
+      }
+    }
+  } else {
+    console.log("Nenhuma recomendação: não há vagas do seu nível com 50% ou mais de aderência que exijam novos estudos.");
+  }
+}
+
 const todasAsVagas = criarVagas();
 exibirMelhorVaga(todasAsVagas);
-
-const { vagasComIdioma, habilidades } = Vaga.recomendarEstudos(todasAsVagas, candidato);
-
-console.log("\nRecomendação de Estudos:");
-
-if (vagasComIdioma > 0 || habilidades.length > 0) {
-  if (vagasComIdioma > 0) {
-    console.log(
-      `Idioma: ${vagasComIdioma} ${vagasComIdioma === 1 ? "vaga exige" : "vagas exigem"} inglês acima do seu nível (${candidato.idioma}).`
-    );
-  }
-
-  if (habilidades.length > 0) {
-    console.log("\nHabilidades prioritárias (as que mais faltam primeiro):");
-
-    for (let i = 0; i < habilidades.length; i++) {
-      const h = habilidades[i];
-      console.log(`${i + 1}. ${h.habilidade} (falta em ${h.vagas} ${h.vagas === 1 ? "vaga" : "vagas"})`);
-    }
-  }
-} else {
-  console.log("Nenhuma recomendação: não há vagas do seu nível com 50% ou mais de aderência que exijam novos estudos.");
-}
+exibirRecomendacaoEstudos(todasAsVagas);
