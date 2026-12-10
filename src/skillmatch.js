@@ -4,6 +4,14 @@ const vagasInternacionaisDados = require("./bd_vagas_internacionais");
 const Vaga = require("./vaga");
 const VagaInternacional = require("./vaga_internacional");
 
+const SIMULAR_FALHA = false;
+const ATRASO_MS = 1000;
+
+const BANCOS = {
+  nacionais: vagasDados,
+  internacionais: vagasInternacionaisDados
+};
+
 function criarContadorDeBuscas() {
   let total = 0;
 
@@ -13,22 +21,14 @@ function criarContadorDeBuscas() {
   };
 }
 
-const proximaBusca = criarContadorDeBuscas();
-
-const SIMULAR_FALHA = false;
-const ATRASO_MS = 1000;
-
-const BANCOS = {
-  nacionais: vagasDados,
-  internacionais: vagasInternacionaisDados
-};
+const registrarBusca = criarContadorDeBuscas();
 
 function informarCarregamento(tipo, quantidade) {
   console.log(`Servidor: ${quantidade} vagas ${tipo} carregadas.`);
 }
 
 function buscarVagas(tipo, aoConcluir, falhar) {
-  const numero = proximaBusca();
+  const numero = registrarBusca();
   console.log(`Busca nº ${numero}: solicitando vagas ${tipo}...`);
 
   return new Promise((resolve, reject) => {
@@ -41,7 +41,7 @@ function buscarVagas(tipo, aoConcluir, falhar) {
       const dados = BANCOS[tipo];
 
       if (dados === undefined) {
-        reject(new Error(`Tipo de vaga desconhecida: ${tipo}.`));
+        reject(new Error(`Tipo de vaga desconhecido: ${tipo}.`));
         return;
       }
 
@@ -49,6 +49,15 @@ function buscarVagas(tipo, aoConcluir, falhar) {
       resolve(dados);
     }, ATRASO_MS);
   });
+}
+
+async function carregarVagas(tipo) {
+  try {
+    return await buscarVagas(tipo, informarCarregamento, SIMULAR_FALHA);
+  } catch (erro) {
+    console.log(`Falha ao carregar vagas ${tipo}: ${erro.message}`);
+    return [];
+  }
 }
 
 function criarVagas(dadosNacionais, dadosInternacionais) {
@@ -66,11 +75,22 @@ function criarVagas(dadosNacionais, dadosInternacionais) {
   return [...nacionais, ...internacionais];
 }
 
+function exibirComparacoes(vagas) {
+  console.log("\n~~~ Compatibilidade com Cada Vaga ~~~");
+
+  for (const vaga of vagas) {
+    console.log("~".repeat(100));
+    vaga.exibirDetalhes();
+    vaga.compararRequisitos(candidato.habilidades, candidato.idioma);
+  }
+}
+
 function exibirMelhorVaga(vagas) {
   const melhor = Vaga.encontrarMelhorVaga(vagas, candidato);
 
+  console.log("\n~~~ Melhor Vaga ~~~");
+
   if (melhor) {
-    console.log("Melhor vaga:");
     melhor.vaga.exibirDetalhes();
     console.log(`Aderência: ${melhor.resultado.percentual.toFixed(1)}% | Salário: R$ ${melhor.vaga.salarioEmReais().toFixed(2)}`);
   } else {
@@ -81,35 +101,25 @@ function exibirMelhorVaga(vagas) {
 function exibirRecomendacaoEstudos(vagas) {
   const { vagasComIdioma, habilidades } = Vaga.recomendarEstudos(vagas, candidato);
 
-  console.log("\nRecomendação de Estudos:");
+  console.log("\n~~~ Recomendação de Estudos ~~~");
 
-  if (vagasComIdioma > 0 || habilidades.length > 0) {
-    if (vagasComIdioma > 0) {
-      console.log(
-        `Idioma: ${vagasComIdioma} ${vagasComIdioma === 1 ? "vaga exige" : "vagas exigem"} inglês acima do seu nível (${candidato.idioma}).`
-      );
-    }
-
-    if (habilidades.length > 0) {
-      console.log("\nHabilidades prioritárias (as que mais faltam primeiro):");
-
-      for (let i = 0; i < habilidades.length; i++) {
-        const h = habilidades[i];
-        console.log(`${i + 1}. ${h.habilidade} (falta em ${h.vagas} ${h.vagas === 1 ? "vaga" : "vagas"})`);
-      }
-    }
-  } else {
+  if (vagasComIdioma === 0 && habilidades.length === 0) {
     console.log("Nenhuma recomendação: não há vagas do seu nível com 50% ou mais de aderência que exijam novos estudos.");
+    return;
   }
-}
 
-function exibirComparacoes(vagas) {
-  console.log("~~~ Compatibilidade com cada vaga ~~~");
+  if (vagasComIdioma > 0) {
+    console.log(`Idioma: ${vagasComIdioma} ${vagasComIdioma === 1 ? "vaga exige" : "vagas exigem"} inglês acima do seu nível (${candidato.idioma}).`
+    );
+  }
 
-  for (const vaga of vagas) {
-    console.log("\n" + "-".repeat(60));
-    vaga.exibirDetalhes();
-    vaga.compararRequisitos(candidato.habilidades, candidato.idioma);
+  if (habilidades.length > 0) {
+    console.log("\nHabilidades prioritárias (as que mais faltam primeiro):");
+
+    for (let i = 0; i < habilidades.length; i++) {
+      const h = habilidades[i];
+      console.log(`${i + 1}. ${h.habilidade} (falta em ${h.vagas} ${h.vagas === 1 ? "vaga" : "vagas"})`);
+    }
   }
 }
 
@@ -118,15 +128,6 @@ function executarSecao(nome, secao) {
     secao();
   } catch (erro) {
     console.log(`Não foi possível gerar a seção "${nome}": ${erro.message}`);
-  }
-}
-
-async function carregarVagas(tipo) {
-  try {
-    return await buscarVagas(tipo, informarCarregamento, SIMULAR_FALHA);
-  } catch (erro) {
-    console.log(`Falha ao carregar vagas ${tipo}: ${erro.message}`);
-    return [];
   }
 }
 
