@@ -21,7 +21,7 @@ Simulador em JavaScript puro que compara o perfil de um candidato com vagas de t
 - [Regras de Negócio](#-regras-de-negócio)
 - [Arquitetura Cliente-Servidor](#-arquitetura-cliente-servidor)
 - [Conceitos do Módulo 01 Aplicados](#-conceitos-do-módulo-01-aplicados)
-- [Versionamento (GitFlow Simplificado)](#-versionamento-gitflow-simplificado)
+- [Versionamento e GitFlow](#-versionamento-e-gitflow)
 - [Extensões do VS Code](#-extensões-do-vs-code)
 - [Exemplo de Saída](#-exemplo-de-saída)
 - [Decisões de Projeto e Limitações](#-decisões-de-projeto-e-limitações)
