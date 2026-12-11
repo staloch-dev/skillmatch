@@ -236,3 +236,41 @@ sequenceDiagram
 | `const` | Bloco | Não permite | Padrão para tudo |
 
 O `var` não foi usado porque o escopo de função e a possibilidade de redeclarar a mesma variável facilitam bugs difíceis de achar. `const` e `let` têm escopo de bloco e deixam claro o que pode ou não mudar.
+
+## 🌿 Versionamento e GitFlow
+
+O trabalho foi feito em **branches curtas e descritivas**, criadas a partir da `develop` e integradas por **Pull Request**. A `develop` protege a `main` e só no final é integrada nela.
+
+| Branch | PR | Objetivo |
+|---|---|---|
+| `main` | — | Versão final e estável |
+| `develop` | — | Integração das funcionalidades |
+| `chore/configuracao` | #1 | Configuração inicial do projeto |
+| `feat/candidato` | #2 | Perfil do candidato |
+| `feat/vagas` | #3 | Banco de dados de vagas nacionais |
+| `feat/vagas-internacionais` | #4 | Banco de dados de vagas internacionais |
+| `feat/classe-vaga` | #5 | Superclasse `Vaga` |
+| `feat/classe-vaga-internacional` | #6 | Subclasse `VagaInternacional` (herança) |
+| `refactor/calculo-compatibilidade` | #7 | Cálculo de aderência, faixas e requisitos |
+| `refactor/separar-responsabilidade-calculo` | #8 | Cálculo separado da exibição |
+| `feat/validacao-idioma-internacional` | #9 | Elegibilidade por nível de idioma |
+| `feat/conversao-moeda-desempate` | #10 | Conversão para reais e desempate |
+| `feat/melhor-vaga` | #11 | Busca da melhor vaga |
+| `feat/recomendacao-estudos` | #12 | Recomendação de estudos |
+| `feat/fluxo-assincrono` | #13 | Promise, `async/await`, callback, closure e relatório completo |
+| `feat/tempo-experiencia` | #14 | Experiência mínima como critério de elegibilidade |
+| `docs/readme` | #15 | Documentação do projeto |
+
+> 💡 A `chore/configuracao` foi criada antes da `develop` existir e instalou o `prompt-sync` que foi removido na branch `feat/fluxo-assincrono`. Hoje o projeto roda só com Node, sem dependências externas.
+
+Os commits seguem o padrão **Conventional Commits** (`feat`, `fix`, `refactor`, `style`, `chore` e `docs`), com verbo no imperativo, em minúsculas e sem acentos.
+
+## 🧩 Extensões do VS Code
+
+Nenhuma extensão é necessária para executar o projeto. Recomendadas, opcionais:
+
+| Extensão | Para que serve |
+|---|---|
+| [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) | Aponta erros e más práticas no código. |
+| [Prettier - Code formatter](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) | Formatação automática, mantém a indentação padronizada. |
+| [Markdown Preview GitHub Styling](https://marketplace.visualstudio.com/items?itemName=bierner.markdown-preview-github-styles) | Renderiza o `README.md` no preview local com o mesmo visual do GitHub. |
