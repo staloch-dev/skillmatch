@@ -62,13 +62,13 @@ async function carregarVagas(tipo) {
 
 function criarVagas(dadosNacionais, dadosInternacionais) {
   const nacionais = dadosNacionais.map(
-    (v) => new Vaga(v.id, v.titulo, v.empresa, v.nivel, v.requisitos, v.salarioBase)
+    (v) => new Vaga(v.id, v.titulo, v.empresa, v.nivel, v.requisitos, v.experienciaMinimaAnos, v.salarioBase)
   );
 
   const internacionais = dadosInternacionais.map(
     (v) => new VagaInternacional(
-      v.id, v.titulo, v.empresa, v.nivel, v.requisitos, v.salarioBase,
-      v.pais, v.moeda, v.idiomaExigido
+      v.id, v.titulo, v.empresa, v.nivel, v.requisitos, v.idiomaExigido,
+      v.experienciaMinimaAnos, v.salarioBase, v.pais, v.moeda
     )
   );
 
@@ -81,7 +81,7 @@ function exibirComparacoes(vagas) {
   for (const vaga of vagas) {
     console.log("~".repeat(100));
     vaga.exibirDetalhes();
-    vaga.compararRequisitos(candidato.habilidades, candidato.idioma);
+    vaga.compararRequisitos(candidato);
   }
 }
 
@@ -91,8 +91,15 @@ function exibirMelhorVaga(vagas) {
   console.log("\n~~~ Melhor Vaga ~~~");
 
   if (melhor) {
+    const experienciaExigida = melhor.vaga.experienciaMinimaAnos;
+    
     melhor.vaga.exibirDetalhes();
-    console.log(`Aderência: ${melhor.resultado.percentual.toFixed(1)}% | Salário: R$ ${melhor.vaga.salarioEmReais().toFixed(2)}`);
+    console.log(`Aderência: ${melhor.resultado.percentual.toFixed(1)}% | Salário: R$${melhor.vaga.salarioEmReais().toFixed(2)}`);
+    console.log(
+      experienciaExigida === 0
+        ? "Experiência: não exigida."
+        : `Experiência: sua experiência (${candidato.experienciaAnos}) atende ao mínimo exigido (${exigida} ${exigida === 1 ? "ano" : "anos"}).`
+    );
   } else {
     console.log("Nenhuma vaga elegível para o seu perfil.");
   }

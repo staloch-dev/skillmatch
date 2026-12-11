@@ -17,7 +17,7 @@ const candidato = {
     "Git",
     "GitHub"
   ],
-  tempoExperiencia: "0 anos"
+  experienciaAnos: 0
 };
 
 module.exports = candidato;

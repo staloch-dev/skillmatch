@@ -8,12 +8,13 @@ const NIVEIS_CARREIRA = {
 };
 
 class Vaga {
-  constructor(id, titulo, empresa, nivel, requisitos, salarioBase) {
+  constructor(id, titulo, empresa, nivel, requisitos, experienciaMinimaAnos, salarioBase) {
     this.id = id;
     this.titulo = titulo;
     this.empresa = empresa;
     this.nivel = nivel;
     this.requisitos = requisitos;
+    this.experienciaMinimaAnos = experienciaMinimaAnos || 0;
     this.salarioBase = salarioBase;
   }
 
@@ -27,8 +28,8 @@ class Vaga {
     return this.salarioBase;
   }
 
-  calcularPercentualAderencia(habilidades) {
-    const habilidadesLower = habilidades.map((h) => h.toLowerCase());
+  calcularPercentualAderencia(candidato) {
+    const habilidadesLower = candidato.habilidades.map((h) => h.toLowerCase());
 
     const possui = this.requisitos.filter((requisito) =>
       habilidadesLower.includes(requisito.toLowerCase())
@@ -51,12 +52,14 @@ class Vaga {
       faixa = "Baixa";
     }
 
-    return { possui, falta, percentual, faixa, elegivel: true };
+    const atendeExperiencia = candidato.experienciaAnos >= this.experienciaMinimaAnos;
+
+    return { possui, falta, percentual, faixa, atendeExperiencia, elegivel: atendeExperiencia };
   }
 
-  compararRequisitos(habilidades, idioma) {
-    const { possui, falta, percentual, faixa } =
-      this.calcularPercentualAderencia(habilidades, idioma);
+  compararRequisitos(candidato) {
+    const { possui, falta, percentual, faixa, atendeExperiencia } =
+      this.calcularPercentualAderencia(candidato);
 
     console.log(`Aderência: ${percentual.toFixed(1)}% | Compatibilidade: ${faixa}`);
 
@@ -71,13 +74,23 @@ class Vaga {
         ? `Requisitos faltando: ${falta.join(", ")}.`
         : "Você atende a todos os requisitos desta vaga!"
     );
+
+    const anos = this.experienciaMinimaAnos === 1 ? "ano" : "anos";
+
+    if (this.experienciaMinimaAnos === 0) {
+      console.log("Experiência: não exigida.");
+    } else if (atendeExperiencia) {
+      console.log(`Experiência: sua experiência (${candidato.experienciaAnos}) atende ao mínimo exigido (${this.experienciaMinimaAnos} ${anos}).`);
+    } else {
+      console.log(`Experiência: vaga desqualificada. Mínimo exigido: ${this.experienciaMinimaAnos} ${anos} | Sua experiência: ${candidato.experienciaAnos}.`);
+    }
   }
 
   static encontrarMelhorVaga(listaVagas, candidato) {
     const avaliadas = listaVagas
       .map((vaga) => ({
         vaga,
-        resultado: vaga.calcularPercentualAderencia(candidato.habilidades, candidato.idioma)
+        resultado: vaga.calcularPercentualAderencia(candidato)
       }))
       .filter(({ resultado }) => resultado.elegivel);
 
@@ -99,8 +112,8 @@ class Vaga {
     });
   }
 
-  gerarRecomendacao(habilidades, idioma) {
-    const { falta, percentual } = this.calcularPercentualAderencia(habilidades, idioma);
+  gerarRecomendacao(candidato) {
+    const { falta, percentual } = this.calcularPercentualAderencia(candidato);
 
     return {
       vaga: this,
@@ -119,10 +132,10 @@ class Vaga {
         return pesoVaga === pesoCandidato || pesoVaga === pesoCandidato + 1;
       })
       .filter((vaga) => {
-        const { percentual } = vaga.calcularPercentualAderencia(candidato.habilidades, candidato.idioma);
+        const { percentual } = vaga.calcularPercentualAderencia(candidato);
         return percentual >= ADERENCIA_MINIMA_MEDIA;
       })
-      .map((vaga) => vaga.gerarRecomendacao(candidato.habilidades, candidato.idioma))
+      .map((vaga) => vaga.gerarRecomendacao(candidato))
       .filter((r) => r.habilidades.length > 0 || r.idiomaNecessario !== null);
 
     const vagasComIdioma = recomendacoes.filter((r) => r.idiomaNecessario !== null).length;

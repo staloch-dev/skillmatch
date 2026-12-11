@@ -5,6 +5,7 @@ const vagas = [
     empresa: "TechSolutions",
     nivel: "Júnior",
     requisitos: ["HTML", "CSS", "JavaScript", "Git"],
+    experienciaMinimaAnos: 0,
     salarioBase: 3500.00
   },
   {
@@ -13,6 +14,7 @@ const vagas = [
     empresa: "BitSoft Solutions",
     nivel: "Júnior",
     requisitos: ["Java", "Spring Boot", "MySQL", "JavaScript", "HTML", "CSS", "Git"],
+    experienciaMinimaAnos: 0,
     salarioBase: 4500.00
   },
   {
@@ -21,6 +23,7 @@ const vagas = [
     empresa: "CodeCraft Systems",
     nivel: "Júnior",
     requisitos: ["Java", "Spring Boot", "MySQL", "APIs REST", "POO", "SQL"],
+    experienciaMinimaAnos: 1,
     salarioBase: 4200.00
   },
   {
@@ -29,6 +32,7 @@ const vagas = [
     empresa: "Global Tech Corp",
     nivel: "Pleno",
     requisitos: ["Java", "Spring Boot", "MySQL", "APIs REST", "Docker", "AWS", "Microservices", "JUnit"],
+    experienciaMinimaAnos: 3,
     salarioBase: 7800.00
   },
   {
@@ -37,6 +41,7 @@ const vagas = [
     empresa: "Inova Cloud Systems",
     nivel: "Sênior",
     requisitos: ["Java", "Spring Boot", "React", "TypeScript", "Docker", "Kubernetes", "CI/CD", "PostgreSQL", "Kafka"],
+    experienciaMinimaAnos: 5,
     salarioBase: 12500.00
   },
   {
@@ -45,6 +50,7 @@ const vagas = [
     empresa: "Enterprise Solutions",
     nivel: "Especialista",
     requisitos: ["Java", "Spring Boot", "Microservices", "AWS", "Kubernetes", "System Design", "Kafka", "Redis"],
+    experienciaMinimaAnos: 8,
     salarioBase: 16000.00
   },
   {
@@ -53,6 +59,7 @@ const vagas = [
     empresa: "DataConnect",
     nivel: "Pleno",
     requisitos: ["JavaScript", "Node.js", "TypeScript", "MongoDB", "APIs REST", "Docker", "Jest"],
+    experienciaMinimaAnos: 2,
     salarioBase: 7500.00
   }
 ];
