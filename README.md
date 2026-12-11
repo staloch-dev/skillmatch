@@ -108,3 +108,59 @@ skillmatch/
 ### Por que herança?
 
 Uma vaga internacional **é uma vaga**: tem requisitos, salário e experiência mínima. Ela só acrescenta o que é dela: país, moeda e idioma exigido. Por isso `VagaInternacional extends Vaga` e **sobrescreve** `exibirDetalhes`, `salarioEmReais`, `calcularPercentualAderencia`, `compararRequisitos` e `gerarRecomendacao`. Quem usa a lista não precisa saber o tipo de cada vaga: chama o mesmo método, e cada classe responde do seu jeito (polimorfismo).
+
+## 📐 Regras de Negócio
+
+Todas as regras estão implementadas nas classes `Vaga` e `VagaInternacional` e se aplicam igualmente a todas as vagas.
+
+### Compatibilidade
+
+| Código | Regra |
+|---|---|
+| RN01 | O percentual de aderência é `requisitos atendidos ÷ total de requisitos × 100`. A comparação **ignora maiúsculas e minúsculas**. Uma vaga sem requisitos vale 100%. |
+| RN02 | A classificação usa duas constantes: **80% ou mais** é **Alta**, de **50% a 79%** é **Média** e **abaixo de 50%** é **Baixa** (`ADERENCIA_MINIMA_ALTA` e `ADERENCIA_MINIMA_MEDIA`). |
+| RN03 | Para cada vaga, o sistema lista os requisitos que o candidato **possui** e os que **faltam**. |
+
+> 💡 O percentual considera **apenas habilidades**. Experiência e idioma não entram no cálculo: eles decidem a elegibilidade.
+
+### Elegibilidade
+
+| Código | Regra |
+|---|---|
+| RN04 | Se a experiência do candidato for **menor** que a exigida (`experienciaMinimaAnos`), a vaga fica **inelegível** (`elegivel: false`). Quando a vaga não informa experiência, vale 0. |
+| RN05 | Nas vagas internacionais, o idioma segue uma **hierarquia de níveis**. O candidato atende se o nível dele for **igual ou maior** que o exigido. Um nível que não existe na tabela torna a vaga inelegível. |
+| RN06 | A vaga internacional só é elegível se atender **experiência e idioma**. A subclasse soma sua condição à da classe-mãe (`resultado.elegivel && atendeIdioma`) sem desfazer a regra de experiência. |
+
+> **🌐 Hierarquia de idiomas:**
+>
+> `1` Inglês Básico ➔ `2` Inglês Técnico ➔ `3` Inglês Intermediário ➔ `4` Inglês Avançado ➔ `5` Inglês Fluente
+>
+> 💡 **Por que "Técnico" vem antes de "Intermediário"?** Inglês técnico envolve ler documentação e termos da área, enquanto o intermediário pressupõe comunicação geral.
+
+### Melhor vaga
+
+| Código | Regra |
+|---|---|
+| RN07 | A melhor vaga é a de **maior aderência entre as elegíveis**. Vagas inelegíveis nunca são escolhidas. |
+| RN08 | Em caso de **empate** na aderência, vence a vaga com maior **salário em reais** (`salarioEmReais()`). |
+| RN09 | O salário das vagas internacionais é convertido por **cotações simuladas** fixas. Uma moeda sem cotação lança erro, evitando um `NaN` silencioso. |
+
+> **💱 Cotações simuladas utilizadas na conversão:**
+>
+> * `USD` **Dólar Americano** ➔ `R$ 5,50`
+> * `EUR` **Euro** ➔ `R$ 6,00`
+> * `CHF` **Franco Suíço** ➔ `R$ 6,50`
+> * `PLN` **Zlóti Polonês** ➔ `R$ 1,50`
+
+### Recomendação de estudos
+
+| Código | Regra |
+|---|---|
+| RN10 | Entram na recomendação as vagas do **nível do candidato** ou do **nível imediatamente acima**, com **50% ou mais** de aderência e algo a estudar. Vagas de dois ou mais níveis acima não entram, para não sugerir habilidades distantes do momento do candidato. |
+| RN11 | **Critério de prioridade:** as habilidades faltantes são ordenadas pelo **número de vagas em que aparecem**. Em caso de empate, vem primeiro a habilidade da vaga de **maior aderência**. |
+| RN12 | O **idioma é apenas informativo**: o relatório diz quantas vagas exigem inglês acima do nível do candidato, sem sugerir um nível a estudar. |
+| RN13 | A recomendação **ignora a experiência**, porque experiência não é algo que se estuda. Por isso uma vaga do nível acima, mesmo inelegível por experiência, pode gerar recomendação de habilidades. É a progressão de carreira. |
+
+> **📈 Hierarquia de níveis de carreira:**
+>
+> `1` Júnior ➔ `2` Pleno ➔ `3` Sênior ➔ `4` Especialista
