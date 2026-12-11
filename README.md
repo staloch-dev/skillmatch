@@ -25,3 +25,58 @@ Simulador em JavaScript puro que compara o perfil de um candidato com vagas de t
 - [Extensões do VS Code](#-extensões-do-vs-code)
 - [Exemplo de Saída](#-exemplo-de-saída)
 - [Decisões de Projeto e Limitações](#-decisões-de-projeto-e-limitações)
+
+## 🌐 Visão Geral
+
+O **SkillMatch JS** simula o trabalho de triagem de um time de RH: dado o perfil de um candidato e uma lista de vagas, o sistema descobre o quanto o candidato atende a cada vaga, o que falta para chegar lá e qual vaga vale mais a pena.
+
+A solução oferece:
+
+- **Perfil do candidato** (nome, nível, idioma, habilidades e anos de experiência) e **14 vagas fictícias**, 7 nacionais e 7 internacionais
+- **Percentual de compatibilidade** de 0 a 100 para cada vaga, com classificação em **Alta**, **Média** ou **Baixa**
+- **Lista de habilidades faltantes** por vaga
+- **Elegibilidade** por experiência mínima e, nas vagas internacionais, por nível de idioma
+- **Melhor vaga** entre as elegíveis, com desempate pelo salário convertido para reais
+- **Recomendação de estudos** priorizada pelas habilidades que mais faltam
+- **Servidor simulado** com Promise, atraso de rede e tratamento de falhas
+
+## 🛠 Tecnologias Utilizadas
+
+| Tecnologia | Versão | Justificativa |
+|---|---|---|
+| JavaScript | puro | Linguagem do projeto, sem frameworks nem bibliotecas externas. |
+| Node.js | 24.21.0 | Ambiente que executa o código no terminal. É a versão em que o projeto foi desenvolvido e testado. |
+| VS Code | 1.145.2 | Editor utilizado no desenvolvimento. |
+| Git | 2.56.1 | Versionamento do código, com branches por funcionalidade. |
+| GitHub | — | Repositório público e Pull Requests para integrar cada branch. |
+| Trello | — | Quadro Kanban com as tarefas do projeto. |
+
+> 💡 O projeto não tem dependências externas. Não existe `package.json` nem é preciso rodar `npm install`.
+
+## ▶ Como Executar
+
+### Pré-requisito
+
+| Ferramenta | Versão | Link |
+|---|---|---|
+| Node.js | 24.21.0 (versão testada) | https://nodejs.org/ |
+
+### Passo a passo
+
+```bash
+git clone https://github.com/staloch-dev/skillmatch.git
+cd skillmatch
+node src/skillmatch.js
+```
+
+A execução leva cerca de 2 segundos, por causa do atraso simulado de cada busca ao servidor.
+
+### Testando o tratamento de falha
+
+No topo de `src/skillmatch.js`, mude a constante e execute de novo:
+
+```javascript
+const SIMULAR_FALHA = true;
+```
+
+O sistema avisa que as buscas falharam, informa que não há vagas para analisar e termina sem quebrar. Volte para `false` para o funcionamento normal.
