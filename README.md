@@ -164,3 +164,75 @@ Todas as regras estão implementadas nas classes `Vaga` e `VagaInternacional` e 
 > **📈 Hierarquia de níveis de carreira:**
 >
 > `1` Júnior ➔ `2` Pleno ➔ `3` Sênior ➔ `4` Especialista
+
+## 🏗 Arquitetura Cliente-Servidor
+
+### Como a internet funciona
+
+Quando você abre um site, o seu dispositivo (o **cliente**) envia uma **requisição** pela internet a outro computador (o **servidor**). O servidor processa o pedido e devolve uma **resposta**. Esse caminho leva tempo, e a resposta pode chegar com atraso ou nem chegar. Por isso quem faz o pedido precisa **esperar** sem travar o resto do programa e saber **o que fazer quando algo dá errado**.
+
+### Como aparece neste projeto
+
+O projeto não usa um servidor real: ele **simula** um. Os arquivos de dados são o "banco" do servidor, e o `skillmatch.js` faz o papel de cliente.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Cliente (main)
+    participant S as Servidor Simulado (buscarVagas)
+
+    C->>+S: carregarVagas("nacionais")
+    Note right of S: Espera 1s (setTimeout)
+    S-->>-C: 7 vagas (resolve)
+
+    C->>+S: carregarVagas("internacionais")
+    Note right of S: Espera 1s (setTimeout)
+    S-->>-C: 7 vagas (resolve)
+
+    C->>C: criarVagas()
+    C->>C: Gerar relatório completo
+```
+
+| Peça | Papel |
+|---|---|
+| `buscarVagas` | **Servidor.** Devolve uma **Promise** que só se resolve depois de `ATRASO_MS` (`setTimeout`) ou rejeita com erro. |
+| `carregarVagas` | **Cliente.** Pede as vagas e **espera com `await`**. Se falhar, avisa e devolve lista vazia, e o programa continua. |
+| `criarContadorDeBuscas` | **Closure.** Guarda o total de buscas feitas sem usar variável global. |
+| `informarCarregamento` | **Callback.** Função passada a `buscarVagas` e chamada quando a busca termina. |
+| `executarSecao` | **Callback com `try/catch`.** Recebe cada seção do relatório como função, e uma falha isolada não derruba as outras. |
+| `main` | **Programa principal.** `async`, com `try/catch` externo para qualquer erro inesperado. |
+
+> 💡 As duas buscas acontecem **em sequência** (`await` em cada uma). Com `Promise.all` elas rodariam em paralelo, o que fica como melhoria futura.
+
+## 🎓 Conceitos do Módulo 01 Aplicados
+
+| Conceito | Onde aparece |
+|---|---|
+| Tipos de dados (string, número, booleano, array, objeto) | `candidato.js`, `bd_vagas.js` e `bd_vagas_internacionais.js` |
+| `const` e `let` | Em todo o código: `const` por padrão, `let` só quando o valor muda (`faixa` e `total`) |
+| Operadores lógicos e matemáticos | `calcularPercentualAderencia` (percentual) e `elegivel && atendeIdioma` |
+| `if / else` | Classificação em Alta, Média e Baixa, e desqualificação por experiência |
+| Operador ternário | Mensagens do relatório, como `vagas exigem` ou `vaga exige` |
+| `for` e `for...of` | `exibirComparacoes` (`for...of`) e a lista de habilidades da recomendação (`for`) |
+| Funções e arrow functions | Todo o `skillmatch.js` e os callbacks dos métodos de array |
+| Métodos de array | `map` (`criarVagas`), `filter` (possui, falta e elegíveis), `find` e `sort` (`recomendarEstudos`) e `reduce` (`encontrarMelhorVaga`) |
+| Objetos e chaves e valores | Candidato, vagas, `BANCOS`, `COTACOES`, `NIVEIS_IDIOMA` e `NIVEIS_CARREIRA` |
+| Classe, construtor, atributos e métodos | `Vaga` e `VagaInternacional` |
+| Herança | `VagaInternacional extends Vaga`, com `super` e sobrescrita de métodos |
+| `this` | Nos métodos das classes, como `this.requisitos` e `this.experienciaMinimaAnos` |
+| Método estático | `Vaga.encontrarMelhorVaga` e `Vaga.recomendarEstudos` |
+| Callback | `informarCarregamento` e `executarSecao` |
+| Closure | `criarContadorDeBuscas` |
+| Promise | `buscarVagas` |
+| `async / await` | `carregarVagas` e `main` |
+| `try / catch` | `carregarVagas`, `executarSecao` e `main` |
+
+### `var`, `let` e `const`
+
+| Palavra | Escopo | Reatribuição | Uso neste projeto |
+|---|---|---|---|
+| `var` | Função, com *hoisting* (sobe para o topo) | Permite, e permite redeclarar | **Não usado** |
+| `let` | Bloco | Permite | Quando o valor muda |
+| `const` | Bloco | Não permite | Padrão para tudo |
+
+O `var` não foi usado porque o escopo de função e a possibilidade de redeclarar a mesma variável facilitam bugs difíceis de achar. `const` e `let` têm escopo de bloco e deixam claro o que pode ou não mudar.
