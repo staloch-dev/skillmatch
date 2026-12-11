@@ -81,7 +81,7 @@ function exibirComparacoes(vagas) {
   for (const vaga of vagas) {
     console.log("~".repeat(100));
     vaga.exibirDetalhes();
-    vaga.compararRequisitos(candidato.habilidades, candidato.idioma);
+    vaga.compararRequisitos(candidato);
   }
 }
 

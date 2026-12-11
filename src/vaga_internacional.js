@@ -37,10 +37,10 @@ class VagaInternacional extends Vaga {
     return this.salarioBase * cotacao;
   }
 
-  calcularPercentualAderencia(habilidades, idioma) {
-    const resultado = super.calcularPercentualAderencia(habilidades);
+  calcularPercentualAderencia(candidato) {
+    const resultado = super.calcularPercentualAderencia(candidato);
 
-    const pesoCandidato = NIVEIS_IDIOMA[idioma];
+    const pesoCandidato = NIVEIS_IDIOMA[candidato.idioma];
     const pesoExigido = NIVEIS_IDIOMA[this.idiomaExigido];
 
     const atendeIdioma =
@@ -54,20 +54,20 @@ class VagaInternacional extends Vaga {
     return resultado;
   }
 
-  compararRequisitos(habilidades, idioma) {
-    super.compararRequisitos(habilidades, idioma);
+  compararRequisitos(candidato) {
+    super.compararRequisitos(candidato);
 
-    const { atendeIdioma } = this.calcularPercentualAderencia(habilidades, idioma);
+    const { atendeIdioma } = this.calcularPercentualAderencia(candidato);
     console.log(
       atendeIdioma
-        ? `Idioma: seu nível (${idioma}) atende ao exigido (${this.idiomaExigido}).`
-        : `Idioma: vaga desqualificada. Exigido: ${this.idiomaExigido} | Seu nível: ${idioma}.`
+        ? `Idioma: seu nível (${candidato.idioma}) atende ao exigido (${this.idiomaExigido}).`
+        : `Idioma: vaga desqualificada. Exigido: ${this.idiomaExigido} | Seu nível: ${candidato.idioma}.`
     );
   }
 
-  gerarRecomendacao(habilidades, idioma) {
-    const recomendacao = super.gerarRecomendacao(habilidades, idioma);
-    const { atendeIdioma } = this.calcularPercentualAderencia(habilidades, idioma);
+  gerarRecomendacao(candidato) {
+    const recomendacao = super.gerarRecomendacao(candidato);
+    const { atendeIdioma } = this.calcularPercentualAderencia(candidato);
 
     if (!atendeIdioma) {
       recomendacao.idiomaNecessario = this.idiomaExigido;
