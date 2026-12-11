@@ -94,7 +94,7 @@ function exibirMelhorVaga(vagas) {
     const experienciaExigida = melhor.vaga.experienciaMinimaAnos;
     
     melhor.vaga.exibirDetalhes();
-    console.log(`Aderência: ${melhor.resultado.percentual.toFixed(1)}% | Salário: R$ ${melhor.vaga.salarioEmReais().toFixed(2)}`);
+    console.log(`Aderência: ${melhor.resultado.percentual.toFixed(1)}% | Salário: R$${melhor.vaga.salarioEmReais().toFixed(2)}`);
     console.log(
       experienciaExigida === 0
         ? "Experiência: não exigida."
