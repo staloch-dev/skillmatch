@@ -261,9 +261,9 @@ O trabalho foi feito em **branches curtas e descritivas**, criadas a partir da `
 | `feat/tempo-experiencia` | #14 | Experiência mínima como critério de elegibilidade |
 | `docs/readme` | #15 | Documentação do projeto |
 
-> 💡 A `chore/configuracao` foi criada antes da `develop` existir e instalou o `prompt-sync` que foi removido na branch `feat/fluxo-assincrono`. Hoje o projeto roda só com Node, sem dependências externas.
+> 💡 A `chore/configuracao` foi criada antes da `develop` existir e chegou a instalar o `prompt-sync`, mas a ideia de entrada manual via terminal foi descartada antes do uso e o pacote foi removido na `feat/fluxo-assincrono`. Hoje o projeto roda apenas com Node.js puro.
 
-Os commits seguem o padrão **Conventional Commits** (`feat`, `fix`, `refactor`, `style`, `chore` e `docs`), com verbo no imperativo, em minúsculas e sem acentos.
+Os commits seguem o padrão **Conventional Commits** (`feat`, `fix`, `refactor`, `style`, `chore` e `docs`), com verbo no imperativo, sem acentos e preservando maiúsculas apenas para nomes de classes, títulos e siglas (como `Vaga` e `README`).
 
 ## 🧩 Extensões do VS Code
 
