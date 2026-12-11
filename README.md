@@ -274,3 +274,110 @@ Nenhuma extensão é necessária para executar o projeto. Recomendadas, opcionai
 | [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) | Aponta erros e más práticas no código. |
 | [Prettier - Code formatter](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) | Formatação automática, mantém a indentação padronizada. |
 | [Markdown Preview GitHub Styling](https://marketplace.visualstudio.com/items?itemName=bierner.markdown-preview-github-styles) | Renderiza o `README.md` no preview local com o mesmo visual do GitHub. |
+
+## 📊 Exemplo de Saída
+
+Trecho da execução com `SIMULAR_FALHA = false`. O relatório completo mostra as 14 vagas.
+
+```
+Busca nº 1: solicitando vagas nacionais...
+Servidor: 7 vagas nacionais carregadas.
+Busca nº 2: solicitando vagas internacionais...
+Servidor: 7 vagas internacionais carregadas.
+Total: 14 vagas instanciadas.
+
+~~~ Compatibilidade com Cada Vaga ~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Vaga #1: Desenvolvedor Front-End Júnior na TechSolutions (Nível Júnior) - Salário: R$3500.00 | Requisitos: HTML, CSS, JavaScript, Git
+Aderência: 100.0% | Compatibilidade: Alta
+Requisitos atendidos: HTML, CSS, JavaScript, Git.
+Você atende a todos os requisitos desta vaga!
+Experiência: não exigida.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Vaga #4: Desenvolvedor Backend Java Pleno na Global Tech Corp (Nível Pleno) - Salário: R$7800.00 | Requisitos: Java, Spring Boot, MySQL, APIs REST, Docker, AWS, Microservices, JUnit
+Aderência: 50.0% | Compatibilidade: Média
+Requisitos atendidos: Java, Spring Boot, MySQL, APIs REST.
+Requisitos faltando: Docker, AWS, Microservices, JUnit.
+Experiência: vaga desqualificada. Mínimo exigido: 3 anos | Sua experiência: 0.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Vaga Internacional #2: Junior Full Stack Engineer na Silicon Valley Startup (Júnior) - Local: Estados Unidos | Idioma: Inglês Avançado | Salário Base: 5000.00 USD | Requisitos: Java, Spring Boot, JavaScript, SQL, Git
+Aderência: 100.0% | Compatibilidade: Alta
+Requisitos atendidos: Java, Spring Boot, JavaScript, SQL, Git.
+Você atende a todos os requisitos desta vaga!
+Experiência: vaga desqualificada. Mínimo exigido: 1 ano | Sua experiência: 0.
+Idioma: vaga desqualificada. Exigido: Inglês Avançado | Seu nível: Inglês Técnico.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Vaga Internacional #7: Remote Java Backend Developer na DevOps Global Networks (Júnior) - Local: Estados Unidos | Idioma:Inglês Técnico | Salário Base: 4200.00 USD | Requisitos: Java, Spring Boot, APIs Rest, SQL, Git
+Aderência: 100.0% | Compatibilidade: Alta
+Requisitos atendidos: Java, Spring Boot, APIs Rest, SQL, Git.
+Você atende a todos os requisitos desta vaga!
+Experiência: não exigida.
+Idioma: seu nível (Inglês Técnico) atende ao exigido (Inglês Técnico).
+
+~~~ Melhor Vaga ~~~
+Vaga Internacional #7: Remote Java Backend Developer na DevOps Global Networks (Júnior) - Local: Estados Unidos | Idioma:Inglês Técnico | Salário Base: 4200.00 USD | Requisitos: Java, Spring Boot, APIs Rest, SQL, Git
+Aderência: 100.0% | Salário: R$23100.00
+Experiência: não exigida.
+
+~~~ Recomendação de Estudos ~~~
+Idioma: 5 vagas exigem inglês acima do seu nível (Inglês Técnico).
+
+Habilidades prioritárias (as que mais faltam primeiro):
+1. React (falta em 2 vagas)
+2. TypeScript (falta em 1 vaga)
+3. Docker (falta em 1 vaga)
+4. AWS (falta em 1 vaga)
+5. Microservices (falta em 1 vaga)
+6. JUnit (falta em 1 vaga)
+```
+
+### Como ler o resultado
+
+- A **melhor vaga** é a internacional #7: 100% de aderência, sem exigência de experiência, idioma atendido e o maior salário entre as empatadas (R$ 23.100,00). Ela empata em 100% com as nacionais #1 e #2, e o salário em reais desempata.
+- A **nacional #3** também tem 100%, mas pede 1 ano de experiência e fica fora da disputa.
+- A **internacional #2** tem 100% de habilidades, mas exige Inglês Avançado e experiência, então é desqualificada.
+- O **idioma** aparece na recomendação como contagem: 5 vagas exigem inglês acima do nível do candidato.
+- A **vaga #4 (Pleno)** não é elegível por experiência, mas suas habilidades faltantes alimentam a recomendação: é a progressão de carreira.
+
+### Caso de falha (`SIMULAR_FALHA = true`)
+
+```
+Busca nº 1: solicitando vagas nacionais...
+Falha ao carregar vagas nacionais: Falha de conexão ao buscar vagas nacionais.
+Busca nº 2: solicitando vagas internacionais...
+Falha ao carregar vagas internacionais: Falha de conexão ao buscar vagas internacionais.
+Nenhuma vaga disponível para análise.
+```
+
+## 🧭 Decisões de Projeto e Limitações
+
+### Decisões
+
+| Decisão | Motivo |
+|---|---|
+| Experiência e idioma decidem a **elegibilidade**, sem entrar no percentual | O percentual mede só habilidades. Vaga que o candidato não pode ocupar não deve ser sugerida como melhor. |
+| Hierarquia de idioma por pesos | Quem tem um nível maior atende os menores. |
+| Idioma na recomendação **só informativo** | Sugerir "estude Fluente" para quem está no Técnico é um salto irreal. |
+| Recomendação ignora a experiência | Experiência não é algo que se estuda. |
+| Recomendação limitada a **um nível acima** | Mostra progressão de carreira sem sugerir habilidades distantes. |
+| Métodos recebem o objeto `candidato` | Evita parâmetros que a `Vaga` não usa (como o idioma) e permite novos critérios sem mudar assinaturas. |
+| Cotações simuladas e fixas | Dispensa uma API real e deixa o resultado reprodutível. |
+| Sem dependências externas | Roda nativamente apenas com Node.js puro. |
+
+### Limitações
+
+- A busca da **melhor vaga não considera o nível** (Júnior, Pleno...). Uma vaga de nível maior, mas elegível, pode vencer.
+- A recomendação olha **um nível de carreira por vez** e **não sugere um nível de idioma** para estudar.
+- A `Vaga` reserva o campo `idiomaNecessario` para a recomendação, um pequeno acoplamento de **nome** com a subclasse. Generalizar esse campo para outros pré-requisitos é uma melhoria futura.
+- Os construtores recebem muitos **parâmetros posicionais**, e uma troca de ordem passa despercebida. Receber um objeto único seria mais seguro.
+- As duas buscas ao servidor são **sequenciais**. Com `Promise.all` rodariam em paralelo.
+- Os dados e as cotações são **fixos e fictícios**.
+- Os requisitos aparecem com capitalizações diferentes em alguns dados (`APIs REST` e `APIs Rest`). Funciona porque a comparação ignora maiúsculas, mas é uma inconsistência cosmética.
+
+---
+
+<div align="center">
+
+Feito com muito ☕ e JavaScript
+
+</div>
