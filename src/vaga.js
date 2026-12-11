@@ -52,7 +52,9 @@ class Vaga {
       faixa = "Baixa";
     }
 
-    return { possui, falta, percentual, faixa, elegivel: true };
+    const atendeExperiencia = candidato.experienciaAnos >= this.experienciaMinimaAnos;
+
+    return { possui, falta, percentual, faixa, atendeExperiencia, elegivel: atendeExperiencia };
   }
 
   compararRequisitos(candidato) {

@@ -49,7 +49,7 @@ class VagaInternacional extends Vaga {
       pesoCandidato >= pesoExigido;
 
     resultado.atendeIdioma = atendeIdioma;
-    resultado.elegivel = atendeIdioma;
+    resultado.elegivel = resultado.elegivel && atendeIdioma;
 
     return resultado;
   }
