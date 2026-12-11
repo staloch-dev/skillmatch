@@ -80,3 +80,31 @@ const SIMULAR_FALHA = true;
 ```
 
 O sistema avisa que as buscas falharam, informa que não há vagas para analisar e termina sem quebrar. Volte para `false` para o funcionamento normal.
+
+## 📁 Estrutura do Projeto
+
+```
+skillmatch/
+├── src/
+│   ├── skillmatch.js
+│   ├── candidato.js
+│   ├── bd_vagas.js
+│   ├── bd_vagas_internacionais.js
+│   ├── vaga.js
+│   └── vaga_internacional.js
+├── .gitignore
+└── README.md
+```
+
+| Arquivo | Responsabilidade |
+|---|---|
+| `skillmatch.js` | Ponto de entrada. Simula o servidor, carrega e instancia as vagas e imprime o relatório completo. |
+| `candidato.js` | Objeto literal com o perfil do candidato: nome, área de interesse, nível, idioma, habilidades e anos de experiência. |
+| `bd_vagas.js` | Array com as 7 vagas nacionais. Funciona como o "banco de dados" do servidor simulado. |
+| `bd_vagas_internacionais.js` | Array com as 7 vagas internacionais, com país, moeda e idioma exigido. |
+| `vaga.js` | Classe `Vaga`: cálculo de aderência, elegibilidade por experiência, melhor vaga e recomendação de estudos. |
+| `vaga_internacional.js` | Classe `VagaInternacional`, que herda de `Vaga` e acrescenta idioma e conversão de moeda. |
+
+### Por que herança?
+
+Uma vaga internacional **é uma vaga**: tem requisitos, salário e experiência mínima. Ela só acrescenta o que é dela: país, moeda e idioma exigido. Por isso `VagaInternacional extends Vaga` e **sobrescreve** `exibirDetalhes`, `salarioEmReais`, `calcularPercentualAderencia`, `compararRequisitos` e `gerarRecomendacao`. Quem usa a lista não precisa saber o tipo de cada vaga: chama o mesmo método, e cada classe responde do seu jeito (polimorfismo).
