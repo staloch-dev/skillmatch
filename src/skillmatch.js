@@ -91,8 +91,15 @@ function exibirMelhorVaga(vagas) {
   console.log("\n~~~ Melhor Vaga ~~~");
 
   if (melhor) {
+    const experienciaExigida = melhor.vaga.experienciaMinimaAnos;
+    
     melhor.vaga.exibirDetalhes();
     console.log(`Aderência: ${melhor.resultado.percentual.toFixed(1)}% | Salário: R$ ${melhor.vaga.salarioEmReais().toFixed(2)}`);
+    console.log(
+      experienciaExigida === 0
+        ? "Experiência: não exigida."
+        : `Experiência: sua experiência (${candidato.experienciaAnos}) atende ao mínimo exigido (${exigida} ${exigida === 1 ? "ano" : "anos"}).`
+    );
   } else {
     console.log("Nenhuma vaga elegível para o seu perfil.");
   }
