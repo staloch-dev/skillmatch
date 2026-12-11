@@ -58,7 +58,7 @@ class Vaga {
   }
 
   compararRequisitos(candidato) {
-    const { possui, falta, percentual, faixa } =
+    const { possui, falta, percentual, faixa, atendeExperiencia } =
       this.calcularPercentualAderencia(candidato);
 
     console.log(`Aderência: ${percentual.toFixed(1)}% | Compatibilidade: ${faixa}`);
@@ -74,6 +74,16 @@ class Vaga {
         ? `Requisitos faltando: ${falta.join(", ")}.`
         : "Você atende a todos os requisitos desta vaga!"
     );
+
+    const anos = this.experienciaMinimaAnos === 1 ? "ano" : "anos";
+
+    if (this.experienciaMinimaAnos === 0) {
+      console.log("Experiência: não exigida.");
+    } else if (atendeExperiencia) {
+      console.log(`Experiência: sua experiência (${candidato.experienciaAnos}) atende ao mínimo exigido (${this.experienciaMinimaAnos} ${anos}).`);
+    } else {
+      console.log(`Experiência: vaga desqualificada. Mínimo exigido: ${this.experienciaMinimaAnos} ${anos} | Sua experiência: ${candidato.experienciaAnos}.`);
+    }
   }
 
   static encontrarMelhorVaga(listaVagas, candidato) {
